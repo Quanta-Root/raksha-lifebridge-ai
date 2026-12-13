@@ -26,7 +26,15 @@ RAKSHA is an AI-assisted emergency incident analysis platform developed for the 
 ## Local Setup
 
 ### Backend
+Run: `cd server && npm install && npm start`
 
-```bash
-cd server
-npm install
+### Frontend
+Run: `cd client && npm install && npm run dev`
+
+## Testing
+
+Run automated API integration tests:
+
+`cd server && npm test`
+
+The tests verify API health, empty-report rejection, and frontend CORS access.
