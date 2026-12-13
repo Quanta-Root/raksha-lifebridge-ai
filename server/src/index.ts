@@ -18,7 +18,8 @@ const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY,
 });
 
-app.use(cors({ origin: "http://localhost:5173" }));
+const allowedOrigins = (process.env.FRONTEND_URL || "http://localhost:5173").split(",").map(origin => origin.trim());
+app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
 
 const upload = multer({

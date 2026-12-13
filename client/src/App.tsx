@@ -78,7 +78,7 @@ export default function App() {
     if (file) body.append('image', file)
 
     try {
-      const response = await fetch('/api/analyze', { method: 'POST', body })
+      const response = await fetch(`${import.meta.env.VITE_API_URL || ''}/api/analyze`, { method: 'POST', body })
       const data = await response.json()
       if (!response.ok) throw new Error(data.error || 'Analysis failed.')
       if (!data.analysis) throw new Error('Unexpected analysis response.')
